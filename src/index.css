@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-neutral-100 font-sans antialiased;
+    overscroll-behavior-y: none;
+  }
+  * {
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    @apply bg-gold-400/30 text-white;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Oswald', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .tap-scale {
+    @apply transition-transform duration-150 active:scale-[0.97];
+  }
+}
+
+/* Custom scrollbar for admin panels */
+.admin-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.admin-scroll::-webkit-scrollbar-track {
+  @apply bg-ink-900;
+}
+.admin-scroll::-webkit-scrollbar-thumb {
+  @apply bg-ink-600 rounded-full;
+}
+.admin-scroll::-webkit-scrollbar-thumb:hover {
+  @apply bg-ink-500;
+}
